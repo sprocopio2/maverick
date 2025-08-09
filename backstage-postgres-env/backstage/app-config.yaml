@@ -1,0 +1,23 @@
+baseUrl: http://localhost:7007
+database:
+  client: pg
+  connection:
+    host: postgres
+    port: 5432
+    user: devops
+    password: devops
+    database: maverick
+auth:
+  github:
+    clientId: Ov23lilJj8tDEFf3lYn4
+    clientSecret: 396450df857fed1f3ef1c96320d8d447e633af3f
+    callbackUrl: http://localhost:7007/api/auth/github/callback
+app:
+  title: Backstage
+  baseUrl: http://localhost:7007
+  backend:
+    baseUrl: http://localhost:7007/backend
+  integrations:
+    github:
+      host: github.com
+      token: your_github_token

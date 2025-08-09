@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backstage:
+    build:
+      context: ./backstage
+      dockerfile: Dockerfile
+    ports:
+      - "7007:7007"
+    environment:
+      - DATABASE_URL=postgres://user:password@postgres:5432/backstage
+      - GITHUB_APP_ID=your_github_app_id
+      - GITHUB_APP_PRIVATE_KEY=your_github_app_private_key
+    depends_on:
+      - postgres
+
+  postgres:
+    build:
+      context: ./postgres
+      dockerfile: Dockerfile
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=backstage
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
